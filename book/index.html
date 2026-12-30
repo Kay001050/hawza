@@ -9998,93 +9998,6 @@
     #gplay-banner .gplay-install-btn { padding: 9px 10px; font-size: 0.78rem; }
   }
 
-
-    /* ═══ مكتبات ضمن المكتبة الرقمية: على الجانب الأيمن في التابلت والكمبيوتر ═══
-       المكتبات الست جزء من صفحة المكتبة الرقمية نفسها ومدمجة في تنسيقها،
-       لا قائمة قائمة بذاتها ولا درج منفصل: عمود في سياق الصفحة بعد واجهتها،
-       يلتصق أثناء التمرير، والمحتوى بجانبه. */
-    .library-label-sub {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 400;
-      color: var(--text-secondary, var(--text-primary));
-      opacity: 0.75;
-      margin-top: 2px;
-    }
-    @media (min-width: 768px) {
-      .library-switcher {
-        position: sticky;
-        top: calc(var(--header-height) + 16px);
-        float: right;
-        width: 252px;
-        z-index: 100;
-        margin: 28px 24px 28px 0;
-        padding: 20px 16px 24px;
-        background: var(--bg-secondary);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-lg);
-        box-sizing: border-box;
-      }
-      /* محتوى المكتبة الرقمية بجانب عمود مكتباتها، لا تحتها ولا مغطى بها */
-      body:has(> .library-switcher:not([style*="display: none"]))
-        .library-switcher ~ :is(section, main, footer) {
-        margin-right: 300px;
-      }
-      .library-switcher-container {
-        align-items: stretch;
-        gap: 14px;
-        padding: 0;
-        width: auto;
-      }
-      .library-label {
-        display: block;
-        font-size: 1rem;
-        font-weight: 700;
-        color: var(--text-primary);
-        padding: 2px 4px 10px;
-        border-bottom: 1px solid var(--border-subtle);
-      }
-      .library-tabs {
-        flex-direction: column;
-        flex-wrap: nowrap;
-        align-items: stretch;
-        gap: 8px;
-      }
-      .library-tab {
-        flex-direction: row;
-        justify-content: flex-start;
-        text-align: right;
-        gap: 10px;
-        width: 100%;
-        min-width: 0;
-        min-height: 52px;
-        padding: 10px 14px;
-        font-size: 0.88rem;
-        line-height: 1.45;
-      }
-      .library-tab-icon { flex-shrink: 0; width: 22px; text-align: center; }
-      .library-tab-name { line-height: 1.45; }
-      .refresh-pill-btn {
-        width: 100%;
-        margin: 6px 0 0;
-        justify-content: center;
-        border-radius: var(--radius-lg);
-      }
-      .hero { padding-bottom: 34px; }
-    }
-    @media (min-width: 768px) and (max-width: 1023px) {
-      .library-switcher { width: 218px; margin: 22px 16px 22px 0; padding: 18px 12px 20px; }
-      body:has(> .library-switcher:not([style*="display: none"]))
-        .library-switcher ~ :is(section, main, footer) { margin-right: 250px; }
-      .library-tab { font-size: 0.82rem; padding: 9px 11px; min-height: 50px; }
-      .refresh-pill-text { font-size: 0.8rem; }
-      .library-switcher .refresh-icon-circle { flex-shrink: 0; }
-    }
-    @media (min-width: 1600px) {
-      .library-switcher { width: 276px; }
-      body:has(> .library-switcher:not([style*="display: none"]))
-        .library-switcher ~ :is(section, main, footer) { margin-right: 324px; }
-    }
   </style>
 
   <script>
@@ -10203,6 +10116,46 @@
     }
   }
   </script>
+
+  <style>
+    /* المكتبات على الجانب الأيمن من واجهة المكتبة الرقمية — بنمط نور الرثاء:
+       عمود أيمن داخل إطار الواجهة بجانب العنوان والإحصاءات والبحث */
+    @media (min-width: 768px) {
+      .hero-layout {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 40px;
+        align-items: center;
+        position: relative;
+        z-index: 200;
+      }
+      .hero-layout .hero-content { grid-column: 2; grid-row: 1; width: 100%; }
+      .hero-layout .library-switcher {
+        grid-column: 1; grid-row: 1;
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 20px 16px;
+      }
+      .hero-layout .library-switcher-container { padding: 0; align-items: stretch; gap: 14px; }
+      .hero-layout .library-label { justify-content: center; font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+      .hero-layout .library-tabs { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; }
+      .hero-layout .library-tab {
+        flex-direction: row; justify-content: flex-start; text-align: right;
+        min-width: 0; width: 100%; padding: 12px 16px; gap: 12px;
+      }
+      .hero-layout .library-tab-icon { font-size: 1.05rem; }
+      .hero-layout .refresh-pill-btn { margin: 4px 0 0; width: 100%; justify-content: center; }
+    }
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .hero-layout { grid-template-columns: 248px minmax(0, 1fr); gap: 26px; }
+    }
+    @media (max-width: 767px) {
+      /* الهاتف: الشريط أسفل الواجهة كما كان قبل أي دفع */
+      .hero { padding-bottom: 0; }
+      .hero-layout .library-switcher { margin: 28px calc(50% - 50vw) 0; }
+    }
+  </style>
 </head>
 <body>
   <!-- ══════════════ Noscript SEO Fallback ══════════════ -->
@@ -10494,7 +10447,8 @@
     <div class="hero-glow hero-glow-1"></div>
     <div class="hero-glow hero-glow-2"></div>
     
-    <div class="container hero-content">
+    <div class="container hero-layout">
+    <div class="hero-content">
 
       <!-- عداد الزوار -->
       <div class="visitors-pill-wrapper">
@@ -10658,15 +10612,12 @@
       <!-- شرائح البحث الأخير -->
       <div class="search-chips-row" id="searchChipsRow"></div>
     </div>
-  </section>
-
   <!-- Library Switcher -->
   <section class="library-switcher">
     <div class="container library-switcher-container">
       <span class="library-label">
         <i class="fas fa-book-reader"></i>
-        اختر مكتبتك
-        <span class="library-label-sub">من مكتبات المكتبة الرقمية لنور الحوزة</span>
+        اختر المكتبة
       </span>
       <div class="library-tabs">
         <button class="library-tab active" data-library="main">
@@ -10706,6 +10657,9 @@
       </div>
     </div>
   </section>
+    </div>
+  </section>
+
 
 
 
@@ -10786,7 +10740,6 @@
   <!-- ═══════════════════════════════════════════════════════════════════════
        صفحة أهدافنا وتطلعاتنا
        ═══════════════════════════════════════════════════════════════════════ -->
-
   <div id="page-goals" class="standalone-page-wrapper">
     <div class="page-hero-banner goals-theme">
       <div class="container hero-banner-container">
