@@ -1,6 +1,8 @@
 # ملف إعدادات Netlify (النسخة النهائية والمبسطة)
 
 [build]
+  # فكّ أصول قسم رسالة الحقوق الثنائية من .b64 قبل النشر (انظر السكربت)
+  command = "node scripts/decode-huquq-assets.mjs"
   publish = "/"
   functions = "netlify/functions"
 
