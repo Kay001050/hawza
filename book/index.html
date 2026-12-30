@@ -9999,30 +9999,42 @@
   }
 
 
-    /* ═══ اختر المكتبة: عمود على الجانب الأيمن في التابلت والكمبيوتر ═══ */
+    /* ═══ مكتبات ضمن المكتبة الرقمية: على الجانب الأيمن في التابلت والكمبيوتر ═══
+       المكتبات الست جزء من صفحة المكتبة الرقمية نفسها ومدمجة في تنسيقها،
+       لا قائمة قائمة بذاتها ولا درج منفصل: عمود في سياق الصفحة بعد واجهتها،
+       يلتصق أثناء التمرير، والمحتوى بجانبه. */
+    .library-label-sub {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-secondary, var(--text-primary));
+      opacity: 0.75;
+      margin-top: 2px;
+    }
     @media (min-width: 768px) {
-      body:has(> .library-switcher:not([style*="display: none"])) {
-        padding-right: 252px;
+      .library-switcher {
+        position: sticky;
+        top: calc(var(--header-height) + 16px);
+        float: right;
+        width: 252px;
+        z-index: 100;
+        margin: 28px 24px 28px 0;
+        padding: 20px 16px 24px;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
         box-sizing: border-box;
       }
-      .library-switcher {
-        position: fixed;
-        top: var(--header-height);
-        right: 0;
-        bottom: 0;
-        width: 252px;
-        z-index: 900;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        padding: 24px 16px 32px;
-        border-bottom: none;
-        border-left: 1px solid var(--border-subtle);
-        scrollbar-width: thin;
+      /* محتوى المكتبة الرقمية بجانب عمود مكتباتها، لا تحتها ولا مغطى بها */
+      body:has(> .library-switcher:not([style*="display: none"]))
+        .library-switcher ~ :is(section, main, footer) {
+        margin-right: 300px;
       }
       .library-switcher-container {
         align-items: stretch;
         gap: 14px;
         padding: 0;
+        width: auto;
       }
       .library-label {
         font-size: 1rem;
@@ -10060,15 +10072,17 @@
       .hero { padding-bottom: 34px; }
     }
     @media (min-width: 768px) and (max-width: 1023px) {
-      body:has(> .library-switcher:not([style*="display: none"])) { padding-right: 218px; }
-      .library-switcher { width: 218px; padding: 20px 12px 28px; }
+      .library-switcher { width: 218px; margin: 22px 16px 22px 0; padding: 18px 12px 20px; }
+      body:has(> .library-switcher:not([style*="display: none"]))
+        .library-switcher ~ :is(section, main, footer) { margin-right: 250px; }
       .library-tab { font-size: 0.82rem; padding: 9px 11px; min-height: 50px; }
       .refresh-pill-text { font-size: 0.8rem; }
       .library-switcher .refresh-icon-circle { flex-shrink: 0; }
     }
     @media (min-width: 1600px) {
-      body:has(> .library-switcher:not([style*="display: none"])) { padding-right: 276px; }
       .library-switcher { width: 276px; }
+      body:has(> .library-switcher:not([style*="display: none"]))
+        .library-switcher ~ :is(section, main, footer) { margin-right: 324px; }
     }
   </style>
 
@@ -10651,6 +10665,7 @@
       <span class="library-label">
         <i class="fas fa-book-reader"></i>
         اختر مكتبتك
+        <span class="library-label-sub">من مكتبات المكتبة الرقمية لنور الحوزة</span>
       </span>
       <div class="library-tabs">
         <button class="library-tab active" data-library="main">
