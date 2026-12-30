@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+<defs><g id="star" fill="none" stroke="#e2bd73" stroke-width=".8">
+<path d="M0 -54 16 -38H38V-16L54 0 38 16V38H16L0 54 -16 38H-38V16L-54 0 -38 -16V-38H-16Z"/>
+<path d="M0 -38 11 -27H27V-11L38 0 27 11V27H11L0 38 -11 27H-27V11L-38 0 -27 -11V-27H-11Z"/>
+<path d="M0 -54 27 -27 54 0 27 27 0 54 -27 27 -54 0 -27 -27Z M-38 -38H38V38H-38Z"/>
+<path id="petal" d="M0 0 Q-12 -7 0 -27 Q12 -7 0 0Z M0 -12V-36"/>
+<use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+</g></defs><use href="#star" x="54" y="54" opacity=".17"/></svg>
