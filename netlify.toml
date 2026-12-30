@@ -59,3 +59,73 @@
   to = "https://alritha.vercel.app/ritha/:splat"
   status = 200
   force = true
+
+# ===================================================================
+# صفحات قسم رسالة الحقوق الفرعية من جذر الموقع إلى داخل القسم
+# (لا تحويل لـ /masadir لأنها صفحة مصادر نور الحوزة نفسها)
+# ===================================================================
+[[redirects]]
+  from = "/hawl"
+  to = "/huquq/hawl/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hawl/"
+  to = "/huquq/hawl/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/muqaddima"
+  to = "/huquq/muqaddima/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/muqaddima/"
+  to = "/huquq/muqaddima/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/khatima"
+  to = "/huquq/khatima/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/khatima/"
+  to = "/huquq/khatima/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/man-ant"
+  to = "/huquq/man-ant/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/man-ant/"
+  to = "/huquq/man-ant/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kitab"
+  to = "/huquq/kitab/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kitab/"
+  to = "/huquq/kitab/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/haqq-*"
+  to = "/huquq/haqq-:splat/"
+  status = 301
+  force = true
